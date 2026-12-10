@@ -51,6 +51,7 @@ label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}fieldset{bo
 .pv figcaption{font-size:11px;font-weight:700;color:var(--mut);text-align:center;margin-top:3px;overflow-wrap:anywhere}
 .heart{position:absolute;right:8px;top:8px;border:0;background:#ffffffd9;color:#262a27;border-radius:50%;width:36px;height:36px;font-size:17px;cursor:pointer;z-index:1}
 .ob{padding:14px 16px}.ot{font-weight:800;font-size:16px}.od{font-size:12px;color:var(--mut);margin:4px 0 10px}.why{padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.trend-panel{background:var(--hero);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}.trend-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.trend-tag{font-size:11px;border-radius:99px;padding:3px 9px;background:var(--card);border:1px solid var(--line);color:var(--g)}.trend-note{font-size:12px;color:var(--mut);margin:6px 0 0}.trend-buy{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13px}
 .r3{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:90vh;padding:16px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--g);color:var(--on);border-radius:10px;padding:10px 14px;text-align:center;z-index:9}#toast:empty{display:none}
@@ -76,6 +77,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);co
 <fieldset><legend>今日の気分</legend><div>
 <label class="chip"><input type="radio" name="mood" value="ラクに過ごしたい">😌 ラクに過ごしたい</label><label class="chip"><input type="radio" name="mood" value="きちんと見せたい">👔 きちんと見せたい</label><label class="chip"><input type="radio" name="mood" value="アクティブに動きたい">⚡ アクティブに動きたい</label><label class="chip"><input type="radio" name="mood" value="おまかせ" checked>✨ おまかせ</label>
 </div><span class="err" id="e-mood"></span></fieldset>
+<label for="trend-level">トレンドの取り入れ方</label><select id="trend-level" onchange="setTrendLevel(this.value)"><option value="strong">トレンド重視</option><option value="balanced">ほどよく取り入れる</option><option value="light">さりげなく取り入れる</option></select><p class="mut" style="margin:4px 0 10px">手持ちの服を優先しつつ、流行要素のある組み合わせを上位にします。</p>
 <label for="occasion">行き先・予定</label><select id="occasion"><option value="university">🎒 大学</option><option value="date">💐 デート</option><option value="parttime">🧑‍🍳 バイト</option><option value="outing">🛍️ おでかけ</option><option value="home">🏠 家で過ごす</option></select>
 <button class="primary" onclick="suggest(0)">コーデを提案する →</button></section>
 <section class="panel"><h2>☁️ 天気のヒント</h2><p id="tip" class="mut" style="margin:0"></p></section>
@@ -103,7 +105,10 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);co
 <label for="f-th">厚さ</label><select id="f-th"><option value="">選んでください</option><option>薄手</option><option>普通</option><option>厚手</option></select><span class="err" id="e-th"></span>
 <label for="f-name">名前（任意）</label><input id="f-name" maxlength="30" placeholder="空欄ならカテゴリ名になります">
 <label for="f-taste">テイスト（任意）</label><select id="f-taste"><option value="">指定しない</option><option>カジュアル</option><option>きれいめ</option><option>スポーティ</option><option>シンプル</option></select>
-<label for="f-color">色（写真から候補を自動入力します）</label><select id="f-color"><option value="">指定しない</option><option>白</option><option>黒</option><option>グレー</option><option>ベージュ</option><option>茶</option><option>赤</option><option>ピンク</option><option>オレンジ</option><option>黄</option><option>緑</option><option>青</option><option>紫</option></select>
+<label for="f-material">素材（任意）</label><select id="f-material"><option value="">指定しない</option><option>ニット</option><option>シャギー</option><option>ボア</option><option>ベロア</option><option>レザー</option><option>デニム</option><option>コットン</option><option>シアー</option><option>その他</option></select>
+<label for="f-pattern">柄（任意）</label><select id="f-pattern"><option value="">指定しない</option><option>無地</option><option>チェック</option><option>アニマル</option><option>花柄</option><option>ストライプ</option><option>ロゴ</option><option>その他</option></select>
+<label for="f-silhouette">シルエット（任意）</label><select id="f-silhouette"><option value="">指定しない</option><option>コンパクト</option><option>ジャスト</option><option>ゆったり</option><option>ワイド</option><option>タイト</option><option>フレア</option></select>
+<label for="f-color">色（写真から候補を自動入力します）</label><select id="f-color"><option value="">指定しない</option><option>白</option><option>黒</option><option>グレー</option><option>ベージュ</option><option>茶</option><option>赤</option><option>ボルドー</option><option>ピンク</option><option>ネイビー</option><option>オレンジ</option><option>黄</option><option>緑</option><option>青</option><option>紫</option></select>
 <label for="f-color2">サブカラー（任意・2色目）</label><select id="f-color2"></select>
 <label id="rainl" hidden style="font-weight:500"><input type="checkbox" id="f-rain" style="width:auto;min-height:0"> 雨でも使える</label>
 <span class="err" id="e-save" role="alert"></span>
@@ -113,7 +118,7 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);co
 const $=s=>document.querySelector(s),CATS=['トップス','ボトムス','アウター','靴','小物'],NOTH=['靴','小物'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MOOD={'ラクに過ごしたい':['カジュアル','シンプル'],'きちんと見せたい':['きれいめ'],'アクティブに動きたい':['スポーティ'],'おまかせ':[]};
-const S={clothes:[],urls:{},filter:'all',search:'',sort:'new',region:null,manual:false,wx:null,wxState:'idle',err:'',req:0,combos:[],idx:0,demo:false,editId:null,newBlob:null,editM:false,dbErr:'',geoL:[],ai:false,fav:new Set(),worn:{},bk:0,queue:[],qn:0,saved:0,favD:new Set(),occ:'university',occT:null};
+const S={clothes:[],urls:{},filter:'all',search:'',sort:'new',region:null,manual:false,wx:null,wxState:'idle',err:'',req:0,combos:[],idx:0,demo:false,editId:null,newBlob:null,editM:false,dbErr:'',geoL:[],ai:false,fav:new Set(),worn:{},bk:0,queue:[],qn:0,saved:0,favD:new Set(),occ:'university',occT:null,trendLevel:'strong',trendNeeds:[]};
 const DEMO='白Tシャツ|トップス|薄手|カジュアル|0|#8fa89a;ニット|トップス|厚手|きれいめ|0|#a07e5a;ジャージ|トップス|普通|スポーティ|0|#3b6ea5;デニム|ボトムス|普通|カジュアル|0|#46608a;スラックス|ボトムス|普通|きれいめ|0|#55595c;ハーフパンツ|ボトムス|薄手|スポーティ|0|#6a8f5a;コート|アウター|厚手|きれいめ|1|#7a5a45;ウインドブレーカー|アウター|薄手|スポーティ|1|#2f7f7a;スニーカー|靴|普通|カジュアル|1|#b08f4a;革靴|靴|普通|きれいめ|0|#4a3b32'.split(';').map((s,i)=>{const[a,b,c,d,e,f]=s.split('|');return{id:'d'+i,name:a,cat:b,thick:c,taste:d,rain:e==='1',demoUrl:'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120"><rect width="90" height="120" fill="${f}"/><text x="45" y="64" font-size="13" fill="#fff" text-anchor="middle">${a}</text><text x="45" y="84" font-size="9" fill="#fff" text-anchor="middle" opacity=".8">サンプル</text></svg>`)}});
 
 /* ---- IndexedDB ---- */
@@ -122,11 +127,11 @@ dbp.catch(()=>{});
 function run(store,mode,fn){return dbp.then(db=>new Promise((res,rej)=>{const t=db.transaction(store,mode);let out;const rq=fn(t.objectStore(store));if(rq)rq.onsuccess=()=>out=rq.result;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('保存が中断されました'))}))}
 async function loadClothes(){S.clothes=((await run('clothes','readonly',s=>s.getAll()))||[]).sort((a,b)=>b.created-a.created)}
 async function init(){
- try{await loadClothes();S.region=(await run('meta','readonly',s=>s.get('region')))||null;S.manual=!!(await run('meta','readonly',s=>s.get('manual')));S.ai=!!(await run('meta','readonly',s=>s.get('ai')));S.fav=new Set((await run('meta','readonly',s=>s.get('fav')))||[]);S.worn=(await run('meta','readonly',s=>s.get('worn')))||{};S.bk=(await run('meta','readonly',s=>s.get('bk')))||0}
+ try{await loadClothes();S.region=(await run('meta','readonly',s=>s.get('region')))||null;S.manual=!!(await run('meta','readonly',s=>s.get('manual')));S.ai=!!(await run('meta','readonly',s=>s.get('ai')));S.fav=new Set((await run('meta','readonly',s=>s.get('fav')))||[]);S.worn=(await run('meta','readonly',s=>s.get('worn')))||{};S.bk=(await run('meta','readonly',s=>s.get('bk')))||0;S.trendLevel=(await run('meta','readonly',s=>s.get('trendLevel')))||'strong'}
  catch(e){S.dbErr=(e&&e.message)||String(e)}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
  try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
- tab('today');refreshWx()}
+ tab('today');if($('#trend-level'))$('#trend-level').value=S.trendLevel;refreshWx()}
 
 /* ---- 画面 ---- */
 const list=()=>S.demo?DEMO:S.clothes;
@@ -145,20 +150,20 @@ function setF(k){S.filter=k;renderCloset()}
 function setSearch(v){S.search=v;renderCloset()}
 function setSort(v){S.sort=v;renderCloset()}
 function renderCloset(){renderStart();renderFavs();
- const L=list(),f=S.filter,q=S.search.trim().toLocaleLowerCase('ja'),v=L.filter(c=>(f==='all'||c.cat===f)&&(!q||[nm(c),c.cat,c.color,c.color2,c.taste].filter(Boolean).join(' ').toLocaleLowerCase('ja').includes(q)));
+ const L=list(),f=S.filter,q=S.search.trim().toLocaleLowerCase('ja'),v=L.filter(c=>(f==='all'||c.cat===f)&&(!q||[nm(c),c.cat,c.color,c.color2,c.taste,c.material,c.pattern,c.silhouette].filter(Boolean).join(' ').toLocaleLowerCase('ja').includes(q)));
  v.sort((a,b)=>S.sort==='name'?nm(a).localeCompare(nm(b),'ja'):S.sort==='old'?a.created-b.created:b.created-a.created);
  if($('#cl-search'))$('#cl-search').value=S.search;if($('#cl-sort'))$('#cl-sort').value=S.sort;$('#cl-count').textContent=`${v.length}着を表示中（全${L.length}着）`;
 
  $('#c-top').innerHTML=S.demo?'':`<button class="btn" onclick="openForm()" ${S.dbErr?'disabled':''}>＋ 服を登録</button><button class="btn sub" onclick="$('#bulk').click()" ${S.dbErr?'disabled':''}>複数まとめて登録</button>`;
  $('#chips').innerHTML=['all',...CATS].map(k=>`<button class="chip" aria-pressed="${f===k}" onclick="setF('${k}')">${k==='all'?'すべて':k}（${k==='all'?L.length:L.filter(c=>c.cat===k).length}）</button>`).join('');
- $('#grid').innerHTML=!L.length?`<div class="card" style="grid-column:1/-1"><b>まだ服がありません。</b><br>まず「＋ 服を登録」でトップスとボトムスの写真を登録しましょう。<br><button class="btn sub" onclick="startDemo()">サンプルで試す</button></div>`:!v.length?`<div class="card" style="grid-column:1/-1">${q?'検索条件に合う服がありません。検索語を変えてみてください。':'このカテゴリの服はまだありません。'}</div>`:v.map(c=>`<figure class="card" style="margin:0;padding:8px"><img src="${url(c)}" alt="${esc(nm(c))}"><figcaption><b>${esc(nm(c))}</b><br><small>${c.cat}・${c.thick}${c.taste?'・'+c.taste:''}${c.color?'・'+c.color+(c.color2?'/'+c.color2:''):''}</small>${c.rain?'<br><span class="badge">雨でも使える</span>':''}${S.demo?'':`<br><button class="btn sub" onclick="openForm('${c.id}')">編集</button><button class="btn dan" onclick="del('${c.id}')">削除</button>`}</figcaption></figure>`).join('')}
+ $('#grid').innerHTML=!L.length?`<div class="card" style="grid-column:1/-1"><b>まだ服がありません。</b><br>まず「＋ 服を登録」でトップスとボトムスの写真を登録しましょう。<br><button class="btn sub" onclick="startDemo()">サンプルで試す</button></div>`:!v.length?`<div class="card" style="grid-column:1/-1">${q?'検索条件に合う服がありません。検索語を変えてみてください。':'このカテゴリの服はまだありません。'}</div>`:v.map(c=>`<figure class="card" style="margin:0;padding:8px"><img src="${url(c)}" alt="${esc(nm(c))}"><figcaption><b>${esc(nm(c))}</b><br><small>${c.cat}・${c.thick}${c.taste?'・'+c.taste:''}${c.material?'・'+c.material:''}${c.pattern?'・'+c.pattern:''}${c.silhouette?'・'+c.silhouette:''}${c.color?'・'+c.color+(c.color2?'/'+c.color2:''):''}</small>${c.rain?'<br><span class="badge">雨でも使える</span>':''}${S.demo?'':`<br><button class="btn sub" onclick="openForm('${c.id}')">編集</button><button class="btn dan" onclick="del('${c.id}')">削除</button>`}</figcaption></figure>`).join('')}
 function rainVis(){$('#rainl').hidden=!['アウター','靴'].includes($('#f-cat').value)}
 function setPrev(src){const p=$('#prev');p.hidden=!src;if(src)p.src=src}
 function openForm(id){
  S.editId=id||null;S.newBlob=null;const c=id&&S.clothes.find(x=>x.id===id);
  ['photo','cat','th','save'].forEach(k=>fe(k,''));$('#f-photo').value='';
  $('#ft').textContent=c?'服を編集':'服を登録';
- ['f-cat','f-th','f-name','f-color','f-color2'].forEach(i=>delete $('#'+i).dataset.auto);$('#ai-st').textContent='';$('#skipb').hidden=true;$('#f-color').value=c&&c.color||'';$('#f-color2').value=c&&c.color2||'';$('#f-cat').value=c?c.cat:'';$('#f-th').value=c?c.thick:'';$('#f-name').value=c?c.name:'';$('#f-taste').value=c?c.taste:'';$('#f-rain').checked=!!(c&&c.rain);
+ ['f-cat','f-th','f-name','f-color','f-color2'].forEach(i=>delete $('#'+i).dataset.auto);$('#ai-st').textContent='';$('#skipb').hidden=true;$('#f-color').value=c&&c.color||'';$('#f-color2').value=c&&c.color2||'';$('#f-cat').value=c?c.cat:'';$('#f-th').value=c?c.thick:'';$('#f-name').value=c?c.name:'';$('#f-taste').value=c?c.taste:'';$('#f-material').value=c&&c.material||'';$('#f-pattern').value=c&&c.pattern||'';$('#f-silhouette').value=c&&c.silhouette||'';$('#f-rain').checked=!!(c&&c.rain);
  rainVis();setPrev(c?url(c):'');if(!$('#dlg').open)$('#dlg').showModal()}
 async function shrink(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);return await new Promise((ok,ng)=>c.toBlob(b=>b?ok(b):ng(new Error('変換失敗')),'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
 async function pick(e){const f=e.target.files[0];fe('photo','');S.newBlob=null;if(!f)return;
@@ -171,7 +176,7 @@ async function save(e){e.preventDefault();['photo','cat','th','save'].forEach(k=
  if(!cat){fe('cat','カテゴリを選んでください。');ok=false}
  if(!th){fe('th','厚さを選んでください。');ok=false}
  if(!ok)return;
- const rec={id:ex?ex.id:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)),name:$('#f-name').value.trim(),cat,thick:th,taste:$('#f-taste').value,color:$('#f-color').value,color2:$('#f-color2').value,rain:['アウター','靴'].includes(cat)&&$('#f-rain').checked,photo:S.newBlob||ex.photo,created:ex?ex.created:Date.now()};
+ const rec={id:ex?ex.id:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)),name:$('#f-name').value.trim(),cat,thick:th,taste:$('#f-taste').value,material:$('#f-material').value,pattern:$('#f-pattern').value,silhouette:$('#f-silhouette').value,color:$('#f-color').value,color2:$('#f-color2').value,rain:['アウター','靴'].includes(cat)&&$('#f-rain').checked,photo:S.newBlob||ex.photo,created:ex?ex.created:Date.now()};
  const b=$('#sb');b.disabled=true;
  try{await run('clothes','readwrite',s=>s.put(rec));await loadClothes();
   if(S.urls[rec.id]){URL.revokeObjectURL(S.urls[rec.id]);delete S.urls[rec.id]}
@@ -198,10 +203,10 @@ async function setManualMode(v){S.manual=v;try{await run('meta','readwrite',s=>s
 async function setAi(v){S.ai=v;try{await run('meta','readwrite',s=>s.put(v,'ai'))}catch(x){toast('設定を保存できませんでした')}}
 function colorName(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,s=d?d/(1-Math.abs(2*l-1)):0;let h=0;if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=(h*60+360)%360}
  if(l<.17)return'黒';if(d<.09)return l>.7?'白':'グレー';if(l>.88&&d<.16)return'白';
- if(h<15||h>=345)return l>.7?'ピンク':'赤';
+ if(h<15||h>=345)return l>.7?'ピンク':l<.35?'ボルドー':'赤';
  if(h<40)return l<.45?'茶':s<.5&&l>.6?'ベージュ':'オレンジ';
  if(h<65)return l<.4?'茶':l>.7&&s<.6?'ベージュ':'黄';
- if(h<170)return'緑';if(h<255)return'青';if(h<295)return'紫';return'ピンク'}
+ if(h<170)return'緑';if(h<255)return l<.32?'ネイビー':'青';if(h<295)return'紫';return'ピンク'}
 async function dominant(blob){const im=new Image(),u=URL.createObjectURL(blob);try{im.src=u;await im.decode();const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d'),W=im.naturalWidth,H=im.naturalHeight;x.drawImage(im,W*.2,H*.2,W*.6,H*.6,0,0,24,24);const p=x.getImageData(0,0,24,24).data,cnt={};
  for(let i=0;i<p.length;i+=4){const n=colorName(p[i],p[i+1],p[i+2]);cnt[n]=(cnt[n]||0)+1}
  const e=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),nw=e.find(a=>a[0]!=='白');return nw&&(e[0][0]!=='白'||nw[1]>p.length/4*.25)?nw[0]:e[0][0]}finally{URL.revokeObjectURL(u)}}
@@ -242,10 +247,10 @@ async function exportData(){fe('bk','');const o=$('#bk');
  catch(x){o.textContent='';fe('bk','書き出しに失敗しました: '+((x&&x.message)||x))}}
 async function importData(e){const f=e.target.files[0];e.target.value='';fe('bk','');if(!f)return;
  try{if(f.size>50*1024*1024)throw new Error('バックアップが大きすぎます（50MB以下にしてください）');const j=JSON.parse(await f.text());if(j.app!=='kyou-no-code'||!Array.isArray(j.clothes))throw new Error('このアプリのバックアップファイルではありません');
-  const L=j.clothes.filter(c=>c&&typeof c.id==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(c.id)&&CATS.includes(c.cat)&&['薄手','普通','厚手'].includes(c.thick)&&typeof c.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,/i.test(c.photo)&&(!c.taste||['カジュアル','きれいめ','スポーティ','シンプル'].includes(c.taste))&&(!c.color||['白','黒','グレー','ベージュ','茶','赤','ピンク','オレンジ','黄','緑','青','紫'].includes(c.color))&&(!c.color2||['白','黒','グレー','ベージュ','茶','赤','ピンク','オレンジ','黄','緑','青','紫'].includes(c.color2)));
+  const L=j.clothes.filter(c=>c&&typeof c.id==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(c.id)&&CATS.includes(c.cat)&&['薄手','普通','厚手'].includes(c.thick)&&typeof c.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,/i.test(c.photo)&&(!c.taste||['カジュアル','きれいめ','スポーティ','シンプル'].includes(c.taste))&&(!c.material||['ニット','シャギー','ボア','ベロア','レザー','デニム','コットン','シアー','その他'].includes(c.material))&&(!c.pattern||['無地','チェック','アニマル','花柄','ストライプ','ロゴ','その他'].includes(c.pattern))&&(!c.silhouette||['コンパクト','ジャスト','ゆったり','ワイド','タイト','フレア'].includes(c.silhouette))&&(!c.color||['白','黒','グレー','ベージュ','茶','赤','ボルドー','ピンク','ネイビー','オレンジ','黄','緑','青','紫'].includes(c.color))&&(!c.color2||['白','黒','グレー','ベージュ','茶','赤','ボルドー','ピンク','ネイビー','オレンジ','黄','緑','青','紫'].includes(c.color2)));
   if(!L.length)throw new Error('読み込める服がありません');
   if(!confirm(L.length+'着を読み込みます。同じ服はバックアップの内容で上書きされます。よろしいですか？'))return;
-  const recs=L.map(c=>({id:String(c.id),name:String(c.name||'').slice(0,30),cat:c.cat,thick:c.thick,taste:c.taste||'',color:c.color||'',color2:c.color2||'',rain:!!c.rain,photo:d2b(c.photo),created:Number(c.created)||Date.now()}));
+  const recs=L.map(c=>({id:String(c.id),name:String(c.name||'').slice(0,30),cat:c.cat,thick:c.thick,taste:c.taste||'',material:c.material||'',pattern:c.pattern||'',silhouette:c.silhouette||'',color:c.color||'',color2:c.color2||'',rain:!!c.rain,photo:d2b(c.photo),created:Number(c.created)||Date.now()}));
   await run('clothes','readwrite',s=>{recs.forEach(r=>s.put(r))});
   recs.forEach(r=>{if(S.urls[r.id]){URL.revokeObjectURL(S.urls[r.id]);delete S.urls[r.id]}});
   await loadClothes();S.combos=[];$('#res').innerHTML='';$('#bk').textContent=recs.length+'着を読み込みました。「クローゼット」で確認してください。'}
@@ -289,9 +294,23 @@ function renderWx(){const w=S.wx,st=S.wxState;let h='';const rg='';
  if(S.demo&&!(w&&w.kind==='demo'))h+='<button class="btn sub" onclick="demoWx()">デモ天気（架空の寒い雨の日）を使う</button>';
  $('#wx').innerHTML=h;$('#wicon').textContent=w?wxIcon(w):'☁️';$('#wcity').textContent=S.region?S.region.name:(w&&w.kind==='manual'?'手入力':'地域未設定');$('#tip').textContent=w?tipText(w):'天気を取得するか手入力すると、気温に合わせたヒントが出ます。'}
 
+/* ---- トレンド設定（季節ごとにここを編集。外部APIなしの手動更新方式） ---- */
+const TREND_SET={label:'2026-27年秋冬・編集用トレンド設定',items:[
+ {id:'texture',label:'ボア・シャギー・ベロア',materials:['シャギー','ボア','ベロア'],buy:'ボアアウター、シャギーニット、ベロア小物'},
+ {id:'leather',label:'レザー素材',materials:['レザー'],buy:'レザージャケットやレザー調バッグ・シューズ'},
+ {id:'brown',label:'ブラウン・ベージュ',colors:['茶','ベージュ'],buy:'ブラウン系のバッグ・ベルト・トップス'},
+ {id:'accent',label:'レッド・ブルーの差し色',colors:['赤','ボルドー','青','ネイビー'],buy:'赤やブルーのニット・バッグなどの差し色'},
+ {id:'pattern',label:'チェック・アニマル柄',patterns:['チェック','アニマル'],buy:'チェック柄またはアニマル柄の小物'},
+ {id:'tailored',label:'テーラードジャケット',names:['ジャケット','ブレザー','テーラード'],buy:'テーラードジャケットや端正な襟付きアイテム'}
+]};
+function trendHit(c,t){return (t.materials||[]).includes(c.material)||(t.patterns||[]).includes(c.pattern)||(t.silhouettes||[]).includes(c.silhouette)||(t.colors||[]).includes(c.color)||(t.colors||[]).includes(c.color2)||(t.names||[]).some(n=>(c.name||'').includes(n))}
+function trendScore(c){if(S.demo)return 0;const n=TREND_SET.items.filter(t=>trendHit(c,t)).length;return n*(S.trendLevel==='strong'?1.35:S.trendLevel==='balanced'?.75:.3)}
+function setTrendLevel(v){S.trendLevel=['strong','balanced','light'].includes(v)?v:'strong';run('meta','readwrite',s=>s.put(S.trendLevel,'trendLevel')).catch(()=>toast('設定を保存できませんでした'))}
+function buildTrendNeeds(){if(S.demo)return[];const L=list();return TREND_SET.items.filter(t=>!L.some(c=>trendHit(c,t))).slice(0,3)}
+
 /* ---- 提案 ---- */
 function sc(c,w,m){let s=0;if(!NOTH.includes(c.cat)){if(w.max>=25)s+=c.thick==='薄手'?2:c.thick==='厚手'?-2:0;else if(w.max<=16)s+=c.thick==='厚手'?2:c.thick==='薄手'?-2:0}
- const i=MOOD[m].indexOf(c.taste);if(i>=0)s+=1.2-i*.2;const wd=S.worn[c.id];if(wd&&Date.now()-wd<3*864e5)s-=2.5;if(S.occT&&S.occT.includes(c.taste))s+=.7;if(w.pop>=50&&c.rain)s+=3;return s}
+ const i=MOOD[m].indexOf(c.taste);if(i>=0)s+=1.2-i*.2;const wd=S.worn[c.id];if(wd&&Date.now()-wd<3*864e5)s-=2.5;if(S.occT&&S.occT.includes(c.taste))s+=.7;if(w.pop>=50&&c.rain)s+=3;s+=trendScore(c);return s}
 function reasons(it,w,m){const r=[],j=a=>a.map(c=>'「'+nm(c)+'」').join('と'),rn=it.filter(c=>c.rain),th=it.filter(c=>!NOTH.includes(c.cat)&&c.thick==='薄手'),tk=it.filter(c=>!NOTH.includes(c.cat)&&c.thick==='厚手'),tm=it.filter(c=>MOOD[m].includes(c.taste)),o=it.find(c=>c.cat==='アウター');
  if(w.pop>=50&&rn.length)r.push(`最大降水確率${w.pop}%なので、「雨でも使える」を付けた${j(rn)}を選びました。`);
  if(w.max>=25&&th.length)r.push(`最高${w.max}℃の暑さに合わせて、薄手の${j(th)}を選びました。`);
@@ -313,7 +332,7 @@ function suggest(j){const el=$('#res'),mm=document.querySelector('input[name=moo
  for(const t of tp(T,12))for(const b of tp(B,12))for(const o of tp(os,6))for(const h of tp(hs,6)){const it=[t,b,o,h].filter(Boolean);all.push({it,s:it.reduce((a,c)=>a+sc(c,w,m),0)+colorScore(it)+(j?Math.random()*.8:0)})}
  let pool=all.sort((a,b)=>b.s-a.s);S.combos=[];
  while(S.combos.length<3&&pool.length){let best=null,bv=-1e9;for(const c of pool){const ids=c.it.map(x=>x.id);let ov=0;for(const p of S.combos)ov+=p.it.filter(x=>ids.includes(x.id)).length;const v=c.s-.8*ov;if(v>bv){bv=v;best=c}}S.combos.push(best);pool=pool.filter(c=>c!==best)}
- S.m=m;S.hint=[];const AC=by('小物').sort((a,b)=>sc(b,w,m)-sc(a,w,m));if(AC.length)S.combos.forEach((c,i)=>c.it.push(AC[i%AC.length]));
+ S.m=m;S.hint=[];S.trendNeeds=buildTrendNeeds();const AC=by('小物').sort((a,b)=>sc(b,w,m)-sc(a,w,m));if(AC.length)S.combos.forEach((c,i)=>c.it.push(AC[i%AC.length]));
  if(need&&!O.length)S.hint.push('寒い日はアウターがあると提案が良くなります。アウターを登録してみましょう。');
  if(w.max-w.min>=10)S.hint.push(`昼と朝晩で${(w.max-w.min)}℃の気温差があります。脱ぎ着しやすい羽織りを活用しましょう。`);
  if(!H.length)S.hint.push('靴を登録すると、コーデに靴も添えられます。');if(L.some(c=>S.worn[c.id]&&Date.now()-S.worn[c.id]<3*864e5))S.hint.push('最近3日以内に「着た」と記録した服は、優先度を下げています。');
@@ -348,7 +367,7 @@ async function nextQ(){const f=S.queue.shift();if(!f){$('#dlg').close();toast('�
 $('#dlg').addEventListener('close',()=>{if(S.saved)S.saved=0;else S.queue=[]});
 function showRes0(){const w=S.wx,F=S.demo?S.favD:S.fav;if(!S.combos.length)return;
  $('#resultSub').textContent=OCC[S.occ][0]+'・'+S.m+' に合わせた'+S.combos.length+'つのスタイル';
- $('#res').innerHTML=`<div class="outfits">${S.combos.map((c,i)=>`<article class="outfit"><div class="pv">${c.it.map(x=>`<figure><img src="${url(x)}" alt="${esc(nm(x))}"><figcaption>${esc(nm(x))}</figcaption></figure>`).join('')}<button class="heart" aria-label="お気に入り" onclick="fav(${i})">${F.has(fkey(c))?'❤️':'♡'}</button></div><div class="ob"><div class="ot">${esc(title(c,i))}</div><div class="od">${w.max}℃ / ${w.min}℃・降水${w.pop}%に合わせた組み合わせ</div><div class="why">${reasons(c.it,w,S.m).map(r=>'✦ '+esc(r)).join('<br>')}</div><button class="btn sub" style="margin-top:10px" onclick="woreIds(S.combos[${i}].it.map(x=>x.id))">👕 今日これを着た</button></div></article>`).join('')}</div>${S.hint.map(h=>`<p class="mut">💡 ${esc(h)}</p>`).join('')}`}
+ $('#res').innerHTML=`<section class="trend-panel"><b>✦ 今季のトレンドをプラス</b><div class="trend-tags">${TREND_SET.items.map(t=>`<span class="trend-tag">${esc(t.label)}</span>`).join('')}</div><p class="trend-note">${esc(TREND_SET.label)}。登録した服の素材・柄・色・シルエットに一致する要素を、選んだ強さでコーデ順位に反映します。トレンド情報はコード内で更新する編集式です。</p>${S.trendNeeds.length?`<div class="trend-buy"><b>買い足すなら（任意）</b><ul>${S.trendNeeds.map(t=>`<li>${esc(t.buy)} <span class="mut">— クローゼットに該当要素がありません</span></li>`).join('')}</ul><p class="trend-note">購入は必須ではありません。手持ちの服だけでも提案はできます。</p></div>`:'<p class="trend-note">トレンド要素が手持ちの服にそろっています。</p>'}</section><div class="outfits">${S.combos.map((c,i)=>`<article class="outfit"><div class="pv">${c.it.map(x=>`<figure><img src="${url(x)}" alt="${esc(nm(x))}"><figcaption>${esc(nm(x))}</figcaption></figure>`).join('')}<button class="heart" aria-label="お気に入り" onclick="fav(${i})">${F.has(fkey(c))?'❤️':'♡'}</button></div><div class="ob"><div class="ot">${esc(title(c,i))}</div><div class="od">${w.max}℃ / ${w.min}℃・降水${w.pop}%に合わせた組み合わせ</div><div class="why">${reasons(c.it,w,S.m).map(r=>'✦ '+esc(r)).join('<br>')}</div><button class="btn sub" style="margin-top:10px" onclick="woreIds(S.combos[${i}].it.map(x=>x.id))">👕 今日これを着た</button></div></article>`).join('')}</div>${S.hint.map(h=>`<p class="mut">💡 ${esc(h)}</p>`).join('')}`}
 init();
 </script>
 </body>
